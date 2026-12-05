@@ -1,13 +1,22 @@
 package com.example.proj.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Transient;
+import lombok.NoArgsConstructor;
+
+@Entity
+@NoArgsConstructor
 public class ImageProxy extends BaseElement {
     private String url;
+    @Transient
     private Image realImage;
 
     public ImageProxy(String url){
         this.url = url;
     }
 
+    @JsonIgnore
     public Image loadImage(){
         if(realImage == null){
             realImage = new Image(url);
@@ -27,14 +36,7 @@ public class ImageProxy extends BaseElement {
         this.url = url;
     }
 
-    public Image getRealImage() {
-        return realImage;
-    }
-
-    public void setRealImage(Image realImage) {
-        this.realImage = realImage;
-    }
-
+    @JsonIgnore
     public boolean isLoaded() { return realImage != null; }
 
     @Override

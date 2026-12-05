@@ -1,10 +1,20 @@
 package com.example.proj.model;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
+import lombok.NoArgsConstructor;
+
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
+@NoArgsConstructor
 public class Room extends BaseElement {
     private String name;
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "room_id")
     private List<BaseElement> items = new ArrayList<>();
 
     public Room(String name) {
@@ -35,10 +45,6 @@ public class Room extends BaseElement {
 
     public List<BaseElement> getItems() {
         return items;
-    }
-
-    public void setItems(List<BaseElement> items) {
-        this.items = items;
     }
 
     @Override

@@ -1,5 +1,10 @@
 package com.example.proj.model;
 
+import jakarta.persistence.Entity;
+import lombok.NoArgsConstructor;
+
+@Entity
+@NoArgsConstructor
 public class Note extends BaseElement {
 
     private String text;

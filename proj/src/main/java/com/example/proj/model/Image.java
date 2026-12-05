@@ -1,7 +1,7 @@
 package com.example.proj.model;
 import java.util.concurrent.TimeUnit;
 
-public class Image extends BaseElement{
+public class Image implements Element{
     private String url;
 
     public Image(String url){
@@ -18,4 +18,7 @@ public class Image extends BaseElement{
         v.visit(this);
     }
 
+    public String getUrl() {
+        return url;
+    }
 }

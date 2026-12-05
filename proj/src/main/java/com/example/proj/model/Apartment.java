@@ -1,9 +1,14 @@
 package com.example.proj.model;
 
+import jakarta.persistence.Entity;
+import lombok.NoArgsConstructor;
+
+@Entity
+@NoArgsConstructor
 public class Apartment extends Property {
-    private int floor;
-    private int buildingFloors;
-    private double monthlyMaintenance;
+    private Integer floor;
+    private Integer buildingFloors;
+    private Double monthlyMaintenance;
 
     public Apartment(String addr, double price, int area, int year,
                      int floor, int buildFl, double maint) {
@@ -19,7 +24,7 @@ public class Apartment extends Property {
         super.accept(v);
     }
 
-    public int getFloor() {
+    public Integer getFloor() {
         return floor;
     }
 
@@ -27,7 +32,7 @@ public class Apartment extends Property {
         this.floor = floor;
     }
 
-    public int getBuildingFloors() {
+    public Integer getBuildingFloors() {
         return buildingFloors;
     }
 
@@ -35,7 +40,7 @@ public class Apartment extends Property {
         this.buildingFloors = buildingFloors;
     }
 
-    public double getMonthlyMaintenance() {
+    public Double getMonthlyMaintenance() {
         return monthlyMaintenance;
     }
 

@@ -1,8 +1,13 @@
 package com.example.proj.model;
 
+import jakarta.persistence.Entity;
+import lombok.NoArgsConstructor;
+
+@Entity
+@NoArgsConstructor
 public class House extends Property {
-    private int landAreaSqm;
-    private int numberOfFloors;
+    private Integer landAreaSqm;
+    private Integer numberOfFloors;
 
     public House(String addr, double price, int area, int year,
                  int landAreaSqm, int noFl) {
@@ -17,7 +22,7 @@ public class House extends Property {
         super.accept(v);
     }
 
-    public int getLandAreaSqm() {
+    public Integer getLandAreaSqm() {
         return landAreaSqm;
     }
 
@@ -25,7 +30,7 @@ public class House extends Property {
         this.landAreaSqm = landAreaSqm;
     }
 
-    public int getNumberOfFloors() {
+    public Integer getNumberOfFloors() {
         return numberOfFloors;
     }
 
