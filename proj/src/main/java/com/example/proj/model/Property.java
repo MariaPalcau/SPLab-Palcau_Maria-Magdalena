@@ -1,15 +1,27 @@
 package com.example.proj.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
+import lombok.NoArgsConstructor;
+
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
+@NoArgsConstructor
 public abstract class Property extends BaseElement {
     private String address;
-    private double price;
-    private int areaSqm;
-    private int yearBuilt;
+    private Double price;
+    private Integer areaSqm;
+    private Integer yearBuilt;
+    @ElementCollection(targetClass = Utility.class)
+    @CollectionTable(name = "property_utilities", joinColumns = @JoinColumn(name = "property_id"))
+    @Column(name = "utility")
+    @Enumerated(EnumType.STRING)
     private List<Utility> utilities = new ArrayList<>();
-    private List<Room> rooms = new ArrayList<>();
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "property_id")
+    private List<BaseElement> items = new ArrayList<>();
 
     protected Property(String addr, double price, int area, int year){
         this.address = addr;
@@ -19,12 +31,11 @@ public abstract class Property extends BaseElement {
     }
 
     public void addRoom(Room r) {
-        if(!rooms.contains(r))
-            rooms.add(r);
+        addItem(r);
     }
 
     public void deleteRoom(Room r){
-        rooms.remove(r);
+        deleteItem(r);
     }
 
     public void addUtility(Utility u) {
@@ -36,7 +47,7 @@ public abstract class Property extends BaseElement {
     }
 
     @Override public void accept(Visitor v) {
-        rooms.forEach(r -> r.accept(v));
+        items.forEach(i -> i.accept(v));
     }
 
     public String getAddress() {
@@ -47,7 +58,7 @@ public abstract class Property extends BaseElement {
         this.address = address;
     }
 
-    public double getPrice() {
+    public Double getPrice() {
         return price;
     }
 
@@ -55,7 +66,7 @@ public abstract class Property extends BaseElement {
         this.price = price;
     }
 
-    public int getAreaSqm() {
+    public Integer getAreaSqm() {
         return areaSqm;
     }
 
@@ -63,7 +74,7 @@ public abstract class Property extends BaseElement {
         this.areaSqm = areaSqm;
     }
 
-    public int getYearBuilt() {
+    public Integer getYearBuilt() {
         return yearBuilt;
     }
 
@@ -79,11 +90,27 @@ public abstract class Property extends BaseElement {
         this.utilities = utilities;
     }
 
+    @JsonIgnore
     public List<Room> getRooms() {
-        return rooms;
+        List<Room> roomList = new ArrayList<>();
+        for (BaseElement i: items){
+            if(i instanceof Room){
+                roomList.add((Room) i);
+            }
+        }
+        return roomList;
     }
 
-    public void setRooms(List<Room> rooms) {
-        this.rooms = rooms;
+    public List<BaseElement> getItems() {
+        return items;
     }
+
+    public void addItem(BaseElement e) {
+        if (e instanceof Property) {
+            throw new IllegalArgumentException("A property cannot contain another property");
+        }
+        items.add(e);
+    }
+
+    public void deleteItem(BaseElement e) { items.remove(e); }
 }

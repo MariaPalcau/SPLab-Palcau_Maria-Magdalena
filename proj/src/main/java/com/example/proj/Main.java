@@ -4,7 +4,7 @@ import com.example.proj.model.*;
 import java.util.List;
 
 public class Main {
-    public static void main(String[] args) {
+    /*public static void main(String[] args) {
         Apartment a1 = new Apartment("Giroc", 228000, 68, 2010, 3, 10, 50);
         a1.addUtility(Utility.CENTRALA_PROPRIE);
         a1.addUtility(Utility.PARCARE);
@@ -36,5 +36,5 @@ public class Main {
 
         List<Property> all = List.of(a1, a2, h);
         all.forEach(System.out::println);
-    }
+    }*/
 }
