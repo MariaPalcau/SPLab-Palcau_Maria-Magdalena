@@ -1,0 +1,30 @@
+package com.example.proj.model;
+
+public class Note extends BaseElement {
+
+    private String text;
+
+    public Note(String text) {
+        this.text = text;
+    }
+
+    @Override
+    public void accept(Visitor v) {
+        v.visit(this);
+    }
+
+    public String getText() {
+        return text;
+    }
+
+    public void setText(String text) {
+        this.text = text;
+    }
+
+    @Override
+    public String toString() {
+        return "Note{" +
+                "text='" + text + '\'' +
+                '}';
+    }
+}
