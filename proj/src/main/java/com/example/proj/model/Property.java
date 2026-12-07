@@ -13,7 +13,9 @@ public abstract class Property extends BaseElement {
     private String address;
     private Double price;
     private Integer areaSqm;
+    private Integer rooms;
     private Integer yearBuilt;
+    private String contact;
     @ElementCollection(targetClass = Utility.class)
     @CollectionTable(name = "property_utilities", joinColumns = @JoinColumn(name = "property_id"))
     @Column(name = "utility")
@@ -23,19 +25,13 @@ public abstract class Property extends BaseElement {
     @JoinColumn(name = "property_id")
     private List<BaseElement> items = new ArrayList<>();
 
-    protected Property(String addr, double price, int area, int year){
+    protected Property(String addr, double price, int area, int rooms, int year, String contact){
         this.address = addr;
         this.price = price;
         this.areaSqm = area;
+        this.rooms = rooms;
         this.yearBuilt = year;
-    }
-
-    public void addRoom(Room r) {
-        addItem(r);
-    }
-
-    public void deleteRoom(Room r){
-        deleteItem(r);
+        this.contact = contact;
     }
 
     public void addUtility(Utility u) {
@@ -74,6 +70,14 @@ public abstract class Property extends BaseElement {
         this.areaSqm = areaSqm;
     }
 
+    public Integer getRooms() {
+        return rooms;
+    }
+
+    public void setRooms(Integer rooms) {
+        this.rooms = rooms;
+    }
+
     public Integer getYearBuilt() {
         return yearBuilt;
     }
@@ -82,23 +86,20 @@ public abstract class Property extends BaseElement {
         this.yearBuilt = yearBuilt;
     }
 
+    public String getContact() {
+        return contact;
+    }
+
+    public void setContact(String contact) {
+        this.contact = contact;
+    }
+
     public List<Utility> getUtilities() {
         return utilities;
     }
 
     public void setUtilities(List<Utility> utilities) {
         this.utilities = utilities;
-    }
-
-    @JsonIgnore
-    public List<Room> getRooms() {
-        List<Room> roomList = new ArrayList<>();
-        for (BaseElement i: items){
-            if(i instanceof Room){
-                roomList.add((Room) i);
-            }
-        }
-        return roomList;
     }
 
     public List<BaseElement> getItems() {
@@ -113,4 +114,17 @@ public abstract class Property extends BaseElement {
     }
 
     public void deleteItem(BaseElement e) { items.remove(e); }
+
+    @Override
+    public void updateFrom(BaseElement other) {
+        Property o = (Property) other;
+        this.address = o.address;
+        this.price = o.price;
+        this.areaSqm = o.areaSqm;
+        this.rooms = o.rooms;
+        this.yearBuilt = o.yearBuilt;
+        this.contact = o.contact;
+        this.utilities.clear();
+        this.utilities.addAll(o.utilities);
+    }
 }

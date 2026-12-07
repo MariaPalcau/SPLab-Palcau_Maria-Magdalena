@@ -11,7 +11,6 @@ import jakarta.persistence.*;
 @JsonSubTypes({
         @JsonSubTypes.Type(value = Apartment.class, name = "APARTMENT"),
         @JsonSubTypes.Type(value = House.class, name = "HOUSE"),
-        @JsonSubTypes.Type(value = Room.class, name = "ROOM"),
         @JsonSubTypes.Type(value = Note.class, name = "NOTE"),
         @JsonSubTypes.Type(value = ImageProxy.class, name = "IMAGE")
 })
@@ -23,4 +22,6 @@ public abstract class BaseElement implements Element {
     public long getId() {
         return id;
     }
+
+    public abstract void updateFrom(BaseElement other);
 }
