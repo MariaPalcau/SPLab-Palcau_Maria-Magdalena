@@ -1,5 +1,6 @@
 package com.example.proj.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import jakarta.persistence.Entity;
 import lombok.NoArgsConstructor;
 
@@ -10,9 +11,10 @@ public class Apartment extends Property {
     private Integer buildingFloors;
     private Double monthlyMaintenance;
 
-    public Apartment(String addr, double price, int area, int year,
+    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+    public Apartment(String addr, double price, int area, int rooms, int year, String contact,
                      int floor, int buildFl, double maint) {
-        super(addr, price, area, year);
+        super(addr, price, area, rooms, year, contact);
         this.floor = floor;
         this.buildingFloors = buildFl;
         this.monthlyMaintenance = maint;
@@ -54,12 +56,21 @@ public class Apartment extends Property {
                 "address='" + this.getAddress() + '\'' +
                 ", price=" + this.getPrice() +
                 ", areaSqm=" + this.getAreaSqm() +
+                ", rooms=" + this.getRooms() +
                 ", yearBuilt=" + this.getYearBuilt() +
                 ", utilities=" + this.getUtilities() +
-                ", rooms=" + this.getRooms() +
-                "floor=" + floor +
+                ", floor=" + floor +
                 ", buildingFloors=" + buildingFloors +
                 ", monthlyMaintenance=" + monthlyMaintenance +
                 '}';
+    }
+
+    @Override
+    public void updateFrom(BaseElement other) {
+        super.updateFrom(other);
+        Apartment o = (Apartment) other;
+        this.floor = o.floor;
+        this.buildingFloors = o.buildingFloors;
+        this.monthlyMaintenance = o.monthlyMaintenance;
     }
 }

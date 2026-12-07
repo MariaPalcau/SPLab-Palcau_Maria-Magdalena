@@ -46,4 +46,9 @@ public class ImageProxy extends BaseElement {
                 ", realImage=" + realImage +
                 '}';
     }
+    @Override
+    public void updateFrom(BaseElement other) {
+        this.url = ((ImageProxy) other).url;
+        this.realImage = null;
+    }
 }

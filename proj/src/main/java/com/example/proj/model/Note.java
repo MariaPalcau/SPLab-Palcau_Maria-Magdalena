@@ -32,4 +32,8 @@ public class Note extends BaseElement {
                 "text='" + text + '\'' +
                 '}';
     }
+    @Override
+    public void updateFrom(BaseElement other) {
+        this.text = ((Note) other).text;
+    }
 }
