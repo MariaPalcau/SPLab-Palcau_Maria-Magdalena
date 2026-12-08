@@ -1,5 +1,6 @@
 package com.example.proj.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import jakarta.persistence.Entity;
 import lombok.NoArgsConstructor;
 
@@ -9,6 +10,7 @@ public class Note extends BaseElement {
 
     private String text;
 
+    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     public Note(String text) {
         this.text = text;
     }

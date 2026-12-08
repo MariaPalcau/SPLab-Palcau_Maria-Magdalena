@@ -9,6 +9,7 @@ import jakarta.persistence.*;
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
 @JsonSubTypes({
+        @JsonSubTypes.Type(value = Zone.class, name = "ZONE"),
         @JsonSubTypes.Type(value = Apartment.class, name = "APARTMENT"),
         @JsonSubTypes.Type(value = House.class, name = "HOUSE"),
         @JsonSubTypes.Type(value = Room.class, name = "ROOM"),

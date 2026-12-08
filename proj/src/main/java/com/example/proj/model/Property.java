@@ -106,7 +106,7 @@ public abstract class Property extends BaseElement {
     }
 
     public void addItem(BaseElement e) {
-        if (e instanceof Property) {
+        if (e instanceof Property || e instanceof Zone) {
             throw new IllegalArgumentException("A property cannot contain another property");
         }
         items.add(e);
