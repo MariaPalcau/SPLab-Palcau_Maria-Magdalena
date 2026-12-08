@@ -1,7 +1,9 @@
 ## House Hunting Planner
 Proiectul se adreseaza utilizatorilor care cauta o locuinta si vor sa organizeze si sa compare mai multe proprietati vizitate, pentru a alege varianta potrivita nevoilor lor.
 
-Aplicatia permite structurarea ierarhica a cautarilor pe zone si sub-zone (cartiere), in cadrul carora utilizatorul poate adauga doua tipuri distincte de proprietati: - apartamente (cu detalii specifice precum etajul, numarul de etaje ale blocului si cheltuielile lunare de intretinere);
+Aplicatia permite structurarea ierarhica a cautarilor pe zone si sub-zone (cartiere), in cadrul carora utilizatorul poate adauga doua tipuri distincte de proprietati:
+
+- apartamente (cu detalii specifice precum etajul, numarul de etaje ale blocului si cheltuielile lunare de intretinere);
 - case (cu suprafata terenului si numarul de niveluri). 
 
 Pentru fiecare proprietate in parte, utilizatorul inregistreaza informatiile de baza (adresa, pret, suprafata in metri patrati, numar de camere, anul constructiei, date de contact si utilitatile disponibile), la care poate atasa notite (observatii) si imagini.
