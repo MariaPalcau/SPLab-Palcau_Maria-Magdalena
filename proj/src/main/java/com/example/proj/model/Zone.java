@@ -1,11 +1,22 @@
 package com.example.proj.model;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
+import lombok.NoArgsConstructor;
+
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
+@NoArgsConstructor
 public class Zone extends BaseElement {
     private String name;
     private String description;
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "zone_id")
     private List<BaseElement> elements = new ArrayList<>();
 
     public Zone(String name, String description) {
@@ -29,25 +40,13 @@ public class Zone extends BaseElement {
         }
     }
 
-    public String getName() {
-        return name;
-    }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
-    public void setName(String name) {
-        this.name = name;
-    }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
 
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public List<BaseElement> getElements() {
-        return elements;
-    }
+    public List<BaseElement> getElements() { return elements; }
 
     @Override
     public void updateFrom(BaseElement other) {

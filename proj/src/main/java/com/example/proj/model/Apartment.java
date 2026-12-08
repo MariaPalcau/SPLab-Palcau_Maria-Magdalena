@@ -1,10 +1,17 @@
 package com.example.proj.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import jakarta.persistence.Entity;
+import lombok.NoArgsConstructor;
+
+@Entity
+@NoArgsConstructor
 public class Apartment extends Property {
     private Integer floor;
     private Integer buildingFloors;
     private Double monthlyMaintenance;
 
+    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     public Apartment(String addr, double price, int area, int rooms, int year, String contact,
                      int floor, int buildFl, double maint) {
         super(addr, price, area, rooms, year, contact);
