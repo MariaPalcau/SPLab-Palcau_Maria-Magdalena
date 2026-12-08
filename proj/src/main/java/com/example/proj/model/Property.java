@@ -1,8 +1,14 @@
 package com.example.proj.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
+import lombok.NoArgsConstructor;
+
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
+@NoArgsConstructor
 public abstract class Property extends BaseElement {
     private String address;
     private Double price;
@@ -10,10 +16,16 @@ public abstract class Property extends BaseElement {
     private Integer rooms;
     private Integer yearBuilt;
     private String contact;
+    @ElementCollection(targetClass = Utility.class)
+    @CollectionTable(name = "property_utilities", joinColumns = @JoinColumn(name = "property_id"))
+    @Column(name = "utility")
+    @Enumerated(EnumType.STRING)
     private List<Utility> utilities = new ArrayList<>();
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "property_id")
     private List<BaseElement> items = new ArrayList<>();
 
-    protected Property(String addr, double price, int area, int rooms, int year, String contact) {
+    protected Property(String addr, double price, int area, int rooms, int year, String contact){
         this.address = addr;
         this.price = price;
         this.areaSqm = area;
@@ -23,17 +35,14 @@ public abstract class Property extends BaseElement {
     }
 
     public void addUtility(Utility u) {
-        if (!utilities.contains(u)) {
+        if (!utilities.contains(u))
             utilities.add(u);
-        }
     }
-
     public void removeUtility(Utility u) {
         utilities.remove(u);
     }
 
-    @Override
-    public void accept(Visitor v) {
+    @Override public void accept(Visitor v) {
         items.forEach(i -> i.accept(v));
     }
 
@@ -104,9 +113,7 @@ public abstract class Property extends BaseElement {
         items.add(e);
     }
 
-    public void deleteItem(BaseElement e) {
-        items.remove(e);
-    }
+    public void deleteItem(BaseElement e) { items.remove(e); }
 
     @Override
     public void updateFrom(BaseElement other) {
